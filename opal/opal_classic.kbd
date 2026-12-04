@@ -1,0 +1,75 @@
+(defcfg
+  process-unmapped-keys yes
+)
+
+(defsrc
+       q    w    e    r    t    y    u    i    o    p
+       a    s    d    f    g    h    j    k    l    ;    '
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  f12
+)
+
+(deflayermap (qwerty)
+  f12 @to-mylayout
+  _ use-defsrc
+)
+
+(deflayer mylayout
+         b        @phy-w    @mgc   p    w    '         .    @phy-i        @phy-o    y
+         @phy-a   s         t      d    g    k         r    @phy-k        a         i   /
+  lsft   q        v         c      m    x    @phy-n    h    @phy-comma    z         j   rsft
+  @to-qwerty
+)
+
+
+(defalias
+
+  ;; ADAPTIVE SWAPS
+
+  ;; ' l/f
+  phy-w (switch ((key-history ' 1)) l break () f break)
+  phy-n (switch ((key-history ' 1)) f break () l break)
+
+  ;; u e/o
+  phy-k (switch ((key-history u 1)) o break () e break)
+  phy-o (switch ((key-history u 1)) e break () o break)
+
+  ;; y ,/u and j n/u
+  phy-comma (switch ((key-history y 1)) u break () , break)
+  phy-a (switch ((key-history j 1)) u break () n break)
+  phy-i (switch
+    ((key-history j 1)) n break
+    ((key-history y 1)) , break
+    () u break)
+
+
+  ;; F12 to switch back to qwerty if needed
+  to-qwerty   (layer-switch qwerty)
+  to-mylayout (layer-switch mylayout)
+
+
+  ;; MAGIC KEY
+
+  mgc (switch
+
+    ;; 1-letter magic rules
+    ((key-history r 1)) l break
+    ((key-history y 1)) e break
+    ((key-history u 1)) ' break
+    ((key-history i 1)) k break
+    ((key-history a 1)) y break
+    ((key-history k 1)) e break
+    ((key-history h 1)) r break
+    ((key-history j 1)) o break
+    ((key-history ' 1)) r break
+
+    ;; you can also add 2-letter magic rules
+    ;; (taking into account the 2 last letters)
+
+    ;; for example: (he* -> her)
+    ;; ((and (key-history e 1) (key-history h 2))) r break ;; h e -> r
+
+    ;; everything else: repeat the last key
+    () rpt break
+  )
+)

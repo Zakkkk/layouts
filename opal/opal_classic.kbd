@@ -26,9 +26,9 @@
 
   ;; ADAPTIVE SWAPS
 
-  ;; ' l/f
-  phy-w (switch ((key-history ' 1)) l break () f break)
-  phy-n (switch ((key-history ' 1)) f break () l break)
+  ;; ' l/f (but not after ", which is shift + ')
+  phy-w (switch ((and (key-history ' 1) (not (or (key-history lsft 2) (key-history rsft 2))))) l break () f break)
+  phy-n (switch ((and (key-history ' 1) (not (or (key-history lsft 2) (key-history rsft 2))))) f break () l break)
 
   ;; u e/o
   phy-k (switch ((key-history u 1)) o break () e break)
